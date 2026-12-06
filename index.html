@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanSpace — клінінг для дому та офісу</title>
+  <style>
+    :root{
+      --green:#12654e;
+      --green-dark:#0d4f3d;
+      --light:#edf7f2;
+      --white:#ffffff;
+      --ink:#18382d;
+      --muted:#5a7268;
+      --line:#dce8df;
+      --shadow:0 12px 40px rgba(18,101,78,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#f8fbf8;color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    header,section,footer{padding:56px max(5vw,calc((100vw - 1140px)/2))}
+    header{padding-top:18px;padding-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #edf2ef}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;font-size:28px}
+    .logo-mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--light);font-size:22px}
+    .logo span{color:var(--green)}
+    nav{display:flex;gap:22px;flex-wrap:wrap}
+    nav a{text-decoration:none;font-size:14px;font-weight:600}
+    nav a:hover{color:var(--green)}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;background:var(--light)}
+    .eyebrow{display:inline-block;font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--green);font-weight:800;margin-bottom:10px}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.03;letter-spacing:-2px;margin:0 0 18px}
+    h2{font-size:clamp(28px,3vw,40px);line-height:1.15;margin:0 0 20px}
+    h3{margin:0 0 8px}
+    p{color:var(--muted);margin:0 0 16px}
+    .btn{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:14px;padding:15px 24px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(18,101,78,.16);transition:.2s ease}
+    .btn:hover{background:var(--green-dark);transform:translateY(-1px)}
+    .hero-image,.photo-card,.card,.trust-item,form{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+    .hero-image{overflow:hidden}
+    .hero-image img{width:100%;height:100%;object-fit:cover;min-height:380px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .stat{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:18px}
+    .stat strong{display:block;font-size:22px;color:var(--green)}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{padding:22px}
+    .icon{width:56px;height:56px;border-radius:16px;background:var(--light);display:grid;place-items:center;font-size:30px;margin-bottom:16px}
+    .card p{margin:0}
+    .results{background:#eef6f1}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .photo-card{padding:18px}
+    .photo-card h3{margin:0 0 12px}
+    .photo-card img{width:100%;border-radius:16px;aspect-ratio:4/3;object-fit:cover}
+    .compare-note{margin-top:14px;font-size:14px}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .trust-item{padding:22px}
+    .trust-item h3{display:flex;align-items:center;gap:10px}
+    .check{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--light);color:var(--green);font-weight:900}
+    .cta{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+    .cta-box{background:var(--light);padding:28px;border-radius:24px;border:1px solid var(--line)}
+    .fields{display:grid;gap:14px}
+    label{display:grid;gap:6px;font-weight:650}
+    input,select,textarea{font:inherit;width:100%;border:1px solid #adc0b5;border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+    textarea{min-height:100px;resize:vertical}
+    #status{margin:12px 0 0;color:var(--green);font-weight:700}
+    .mini-cta{margin-top:16px;padding:20px;background:#fff;border:1px dashed #b6cec2;border-radius:18px}
+    footer{background:#173d31;color:#fff;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+    footer p{color:#c8ded3;margin:0}
+    .note{font-size:13px}
+    .contacts{display:grid;gap:6px}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e2a136;outline-offset:3px}
+    @media (max-width: 980px){
+      .hero,.cta,.pair,.trust,.grid-4{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 720px){
+      header,section,footer{padding-left:20px;padding-right:20px}
+      section{padding-top:40px;padding-bottom:40px}
+      .hero,.cta,.pair,.trust,.grid-4,.stats{grid-template-columns:1fr}
+      h1{font-size:clamp(32px,11vw,48px)}
+      nav{gap:12px}
+      .hero-image img{min-height:260px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#home" aria-label="CleanSpace — на головну">
+      <span class="logo-mark">🧼</span>
+      <span>Clean</span>Space
+    </a>
+    <nav aria-label="Навігація">
+      <a href="#services">Послуги</a>
+      <a href="#results">До / Після</a>
+      <a href="#benefits">Переваги</a>
+      <a href="#order">Заявка</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Клінінг для дому та офісу</span>
+        <h1>Професійне прибирання без зайвих турбот</h1>
+        <p>Допоможемо швидко повернути чистоту у квартирі, будинку чи офісі. Працюємо акуратно, узгоджуємо перелік робіт і залишаємо після себе лише порядок.</p>
+        <a class="btn" href="#order">Замовити прибирання →</a>
+        <div class="stats" aria-label="Короткі переваги">
+          <div class="stat"><strong>4</strong><span>види прибирання</span></div>
+          <div class="stat"><strong>1 день</strong><span>швидкий виїзд</span></div>
+          <div class="stat"><strong>0%</strong><span>зайвої метушні для вас</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/hero-living-room.webp" alt="Чиста затишна вітальня після клінінгу">
+      </div>
+    </section>
+
+    <section id="services">
+      <span class="eyebrow">4 способи чистки</span>
+      <h2>Оберіть формат прибирання під ваші потреби</h2>
+      <div class="grid-4">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧹</div>
+          <h3>Підтримувальне</h3>
+          <p>Швидке регулярне прибирання: пил, підлога, поверхні, кухня та санвузол.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🪣</div>
+          <h3>Генеральне</h3>
+          <p>Глибоке очищення всіх зон, включно з важкодоступними місцями та деталями.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧽</div>
+          <h3>Після ремонту</h3>
+          <p>Видалення будівельного пилу, слідів оздоблення та підготовка приміщення до життя.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧤</div>
+          <h3>Офісне прибирання</h3>
+          <p>Догляд за робочими місцями, технікою, санітарними зонами та спільними просторами.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="results" id="results">
+      <span class="eyebrow">Наглядний результат</span>
+      <h2>До та після прибирання</h2>
+      <div class="pair">
+        <article class="photo-card">
+          <h3>До</h3>
+          <img src="assets/before-room.webp" alt="Захаращена вітальня до прибирання">
+        </article>
+        <article class="photo-card">
+          <h3>Після</h3>
+          <img src="assets/after-room.webp" alt="Охайна чиста вітальня після прибирання">
+        </article>
+      </div>
+      <p class="compare-note">Для секції результатів використано надані вами фото кімнати у форматі «до/після».</p>
+    </section>
+
+    <section id="benefits">
+      <span class="eyebrow">Тригери довіри</span>
+      <h2>Чому обирають CleanSpace</h2>
+      <div class="trust">
+        <article class="trust-item">
+          <h3><span class="check">✓</span> Зрозумілий перелік робіт</h3>
+          <p>Перед початком обговорюємо, що саме потрібно прибрати та який результат ви хочете отримати.</p>
+        </article>
+        <article class="trust-item">
+          <h3><span class="check">✓</span> Акуратний підхід</h3>
+          <p>Дбайливо працюємо з меблями, покриттями та декоративними елементами у приміщенні.</p>
+        </article>
+        <article class="trust-item">
+          <h3><span class="check">✓</span> Контроль результату</h3>
+          <p>Після завершення перевіряємо якість прибирання разом із клієнтом.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta" id="order">
+      <div class="cta-box">
+        <span class="eyebrow">Заклик до дії</span>
+        <h2>Готові замовити клінінг?</h2>
+        <p>Залиште коротку заявку, і ви зможете використати цей блок як контактну форму для лендингу. Зараз це навчальний приклад: форма не надсилає дані на сервер.</p>
+        <div class="contacts">
+          <strong>Контакти (демо):</strong>
+          <span>Телефон: +38 (0XX) XXX-XX-XX</span>
+          <span>Email: demo@cleanspace.ua</span>
+          <span>Графік: Пн–Нд, 08:00–20:00</span>
+        </div>
+        <div class="mini-cta">
+          <strong>Потрібно швидко?</strong>
+          <p style="margin:8px 0 0">Натисніть кнопку «Замовити прибирання» та використайте форму нижче як демонстрацію готового блоку заявки.</p>
+        </div>
+      </div>
+
+      <form id="booking">
+        <div class="fields">
+          <label>Ім’я
+            <input name="name" placeholder="Ваше ім’я" required maxlength="60">
+          </label>
+          <label>Телефон
+            <input name="phone" placeholder="+38 (0__) ___-__-__" maxlength="30">
+          </label>
+          <label>Послуга
+            <select name="service" required>
+              <option value="">Оберіть послугу</option>
+              <option>Підтримувальне прибирання</option>
+              <option>Генеральне прибирання</option>
+              <option>Прибирання після ремонту</option>
+              <option>Офісне прибирання</option>
+            </select>
+          </label>
+          <label>Коментар
+            <textarea name="message" placeholder="Коротко опишіть, що потрібно прибрати"></textarea>
+          </label>
+          <button class="btn" type="submit">Замовити прибирання →</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <strong>🧼 CleanSpace</strong>
+    <p>Навчальний проєкт · 2026</p>
+    <a href="#order">Контакти / заявка</a>
+  </footer>
+
+  <script>
+    document.querySelector('#booking').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.querySelector('#status').textContent = 'Демонстраційну заявку сформовано. Дані не надіслано.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
